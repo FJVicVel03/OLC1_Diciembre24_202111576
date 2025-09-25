@@ -1,0 +1,145 @@
+<INICIO> ::= <INSTRUCCIONES>
+
+<INSTRUCCIONES> ::= <INSTRUCCIONES> <INSTRUCCION>
+                  | <INSTRUCCION>
+
+<INSTRUCCION> ::= "CONSOLE" "." "LOG" "(" <EXPRESION> ")" "FINCADENA"
+                | <DECLARACION>
+                | <ASIGNACION>
+                | <INCREMENTO>
+                | <DECREMENTO>
+                | <CFOR>
+                | <CWHILE>
+                | <CDOWHILE>
+                | <SIF>
+                | <SMATCH>
+                | <IBREAK>
+                | <ICONTINUE>
+                | <IRETURN>
+                | <NATIVAS>
+                | <METODO>
+                | <RUN> "FINCADENA"
+                | <LLAMADA> "FINCADENA"
+                | "error" "FINCADENA"
+
+<DECLARACION> ::= "LET" "ID" ":" <TIPO> "=" <EXPRESION> "FINCADENA"
+                | "CONST" "ID" ":" <TIPO> "=" <EXPRESION> "FINCADENA"
+                | "LET" "ID" ":" <TIPO> "FINCADENA"
+                | "CONST" "ID" ":" <TIPO> "FINCADENA"
+                | "LET" "ID" ":" <TIPO> "[" "]" "=" "[" <LISTA_VALORES> "]" "FINCADENA"
+                | "CONST" "ID" ":" <TIPO> "[" "]" "=" "[" <LISTA_VALORES> "]" "FINCADENA"
+                | "LET" "ID" ":" <TIPO> "[" "]" "[" "]" "=" "[" "[" <LISTA_COLUMNA> "]" "," "[" <LISTA_FILA> "]" "]" "FINCADENA"
+                | "CONST" "ID" ":" <TIPO> "[" "]" "[" "]" "=" "[" "[" <LISTA_COLUMNA> "]" "," "[" <LISTA_FILA> "]" "]" "FINCADENA"
+                | "LET" "ID" ":" "LIST" "<" <TIPO> ">" "FINCADENA"
+
+<LISTA_VALORES> ::= <LISTA_VALORES> "," <EXPRESION>
+                  | <EXPRESION>
+
+<LISTA_COLUMNA> ::= <LISTA_COLUMNA> "," <EXPRESION>
+                  | <EXPRESION>
+
+<LISTA_FILA> ::= <LISTA_FILA> "," <EXPRESION>
+               | <EXPRESION>
+
+<TIPO> ::= "INT"
+         | "DOUBLE"
+         | "STRING"
+         | "BOOLEAN"
+         | "CHAR"
+         | "VOID"
+
+<ASIGNACION> ::= "ID" "=" <EXPRESION> "FINCADENA"
+               | "ID" "[" <EXPRESION> "]" "=" <EXPRESION> "FINCADENA"
+               | "ID" "[" <EXPRESION> "]" "[" <EXPRESION> "]" "=" <EXPRESION> "FINCADENA"
+
+<CASTEO> ::= "CAST" "(" <EXPRESION> "AS" <TIPO> ")"
+
+<INCREMENTO> ::= "ID" "++" "FINCADENA"
+
+<DECREMENTO> ::= "ID" "--" "FINCADENA"
+
+<SIF> ::= "IF" "(" <EXPRESION> ")" "{" <INSTRUCCIONES> "}"
+        | "IF" "(" <EXPRESION> ")" "{" <INSTRUCCIONES> "}" "ELSE" "{" <INSTRUCCIONES> "}"
+        | "IF" "(" <EXPRESION> ")" "{" <INSTRUCCIONES> "}" "ELSE" <SIF>
+
+<SMATCH> ::= "MATCH" <EXPRESION> "{" <LISTA_CASOS> "}"
+           | "MATCH" <EXPRESION> "{" <LISTA_CASOS> "DEFAULT" "FDERECHA" "{" <INSTRUCCIONES> "}" "}"
+
+<LISTA_CASOS> ::= <LISTA_CASOS> <CASO>
+                | <CASO>
+
+<CASO> ::= <EXPRESION> "FDERECHA" "{" <INSTRUCCIONES> "}"
+
+<CFOR> ::= "FOR" "(" <ASIGNACION> <EXPRESION> "FINCADENA" <ACTUALIZA_FOR> ")" "{" <INSTRUCCIONES> "}"
+
+<ACTUALIZA_FOR> ::= "ID" "=" <EXPRESION>
+                  | "ID" "++"
+                  | "ID" "--"
+
+<CWHILE> ::= "WHILE" "(" <EXPRESION> ")" "{" <INSTRUCCIONES> "}"
+
+<CDOWHILE> ::= "DO" "{" <INSTRUCCIONES> "}" "WHILE" "(" <EXPRESION> ")" "FINCADENA"
+
+<IBREAK> ::= "BREAK" "FINCADENA"
+
+<ICONTINUE> ::= "CONTINUE" "FINCADENA"
+
+<IRETURN> ::= "RETURN" <EXPRESION> "FINCADENA"
+            | "RETURN" "FINCADENA"
+
+<NATIVAS> ::= "ID" "." "APPEND" "(" <EXPRESION> ")" "FINCADENA"
+            | "ID" "." "SET" "(" <EXPRESION> "," <EXPRESION> ")" "FINCADENA"
+            | "ID" "." "REMOVE" "(" <EXPRESION> ")" "FINCADENA"
+            | "ID" "." "POP" "(" ")" "FINCADENA"
+            | "ID" "." "REVERSE" "(" ")" "FINCADENA"
+
+<METODO> ::= <TIPO> "ID" "(" <PARAMS> ")" "{" <INSTRUCCIONES> "}"
+           | <TIPO> "ID" "(" ")" "{" <INSTRUCCIONES> "}"
+
+<PARAMS> ::= <PARAMS> "," <PARAM>
+           | <PARAM>
+
+<PARAM> ::= "ID" ":" <TIPO> "=" <EXPRESION>
+          | "ID" ":" <TIPO>
+
+<RUN> ::= "RUNMAIN" "ID" "(" <PARAMSCALL> ")"
+        | "RUNMAIN" "ID" "(" ")"
+
+<LLAMADA> ::= "ID" "(" <PARAMSCALL> ")"
+            | "ID" "(" ")"
+
+<PARAMSCALL> ::= <PARAMSCALL> "," "ID" "=" <EXPRESION>
+               | "ID" "=" <EXPRESION>
+
+<EXPRESION> ::= "-" <EXPRESION>
+              | <EXPRESION> "+" <EXPRESION>
+              | <EXPRESION> "-" <EXPRESION>
+              | <EXPRESION> "*" <EXPRESION>
+              | <EXPRESION> "/" <EXPRESION>
+              | <EXPRESION> "%" <EXPRESION>
+              | <EXPRESION> "^" <EXPRESION>
+              | <EXPRESION> "√" <EXPRESION>
+              | <EXPRESION> "==" <EXPRESION>
+              | <EXPRESION> "!=" <EXPRESION>
+              | <EXPRESION> ">" <EXPRESION>
+              | <EXPRESION> ">=" <EXPRESION>
+              | <EXPRESION> "<" <EXPRESION>
+              | <EXPRESION> "<=" <EXPRESION>
+              | <EXPRESION> "&&" <EXPRESION>
+              | <EXPRESION> "||" <EXPRESION>
+              | "!" <EXPRESION>
+              | <CASTEO>
+              | "ENTERO"
+              | "DECIMAL"
+              | "CADENA"
+              | "BOOLEANO"
+              | "CARACTERES"
+              | "ID"
+              | "ID" "[" <EXPRESION> "]"
+              | "ID" "[" <EXPRESION> "]" "[" <EXPRESION> "]"
+              | "ID" "." "GET" "(" <EXPRESION> ")"
+              | <LLAMADA>
+              | "ROUND" "(" <EXPRESION> ")"
+              | "LENGTH" "(" <EXPRESION> ")"
+              | "TOSTRING" "(" <EXPRESION> ")"
+              | "(" <EXPRESION> ")"
